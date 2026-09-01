@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "pnpm install",
+  "regions": ["iad1"],
+  "crons": [
+    { "path": "/api/cron/daily-reset", "schedule": "0 0 * * *" }
+  ]
+}

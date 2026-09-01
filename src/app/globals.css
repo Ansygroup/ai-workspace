@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 250 250 252;
+    --fg: 24 24 27;
+    --muted: 244 244 245;
+    --muted-fg: 113 113 122;
+    --border: 228 228 231;
+    --accent: 99 102 241;
+    --accent-fg: 255 255 255;
+    --card: 255 255 255;
+    --success: 34 197 94;
+    --warn: 234 179 8;
+    --danger: 239 68 68;
+  }
+  .dark {
+    --bg: 9 9 11;
+    --fg: 250 250 252;
+    --muted: 39 39 42;
+    --muted-fg: 161 161 170;
+    --border: 39 39 42;
+    --accent: 129 140 248;
+    --accent-fg: 9 9 11;
+    --card: 24 24 27;
+  }
+  * {
+    border-color: rgb(var(--border));
+  }
+  body {
+    @apply bg-bg text-fg antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  /* Subtle scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--muted)); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted-fg) / .5); }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium
+           transition-colors focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-accent focus-visible:ring-offset-2
+           focus-visible:ring-offset-bg disabled:opacity-50 disabled:pointer-events-none
+           px-4 py-2;
+  }
+  .btn-primary { @apply btn bg-accent text-accent-fg hover:opacity-90; }
+  .btn-secondary { @apply btn bg-muted text-fg hover:bg-muted/80; }
+  .btn-ghost { @apply btn hover:bg-muted; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-lg { @apply px-6 py-3 text-base; }
+
+  .input {
+    @apply w-full rounded-md border bg-card px-3 py-2 text-sm
+           placeholder:text-muted-fg focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2
+           focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .card {
+    @apply rounded-lg border bg-card p-6;
+  }
+  .card-hover { @apply card transition-colors hover:border-accent/50; }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-accent { @apply badge border-accent/30 bg-accent/10 text-accent; }
+  .badge-muted { @apply badge bg-muted text-muted-fg border-transparent; }
+  .badge-success { @apply badge border-success/30 bg-success/10 text-success; }
+  .badge-warn { @apply badge border-warn/30 bg-warn/10 text-warn; }
+}
