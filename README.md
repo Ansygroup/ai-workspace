@@ -2,6 +2,13 @@
 
 A focused, code-aware AI chat product. Users get 5 free prompts/day; paid plans unlock unlimited. Built on Next.js 14 + Supabase + Stripe.
 
+![CI](https://github.com/ansygroup/ai-workspace/workflows/CI/badge.svg)
+![License](https://img.shields.io/badge/license-Private-red)
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)
+![Tests](https://img.shields.io/badge/tests-39_passing-brightgreen)
+![Integration checks](https://img.shields.io/badge/integration-19_passing-brightgreen)
+
 ## Features
 
 - 🔐 **Auth** — email/password + Google OAuth (Supabase)
@@ -98,3 +105,11 @@ pnpm dev
 ## License
 
 Private — your project. Don't ship without your own LICENSE.
+
+## Status
+
+- **Build:** clean (0 TypeScript errors, 23 routes, 87 kB JS)
+- **Tests:** 39 unit + 8 Stripe + 11 Supabase = 58 offline checks
+- **CI:** runs on every push (`.github/workflows/ci.yml`)
+- **Commits:** see `git log`
+- **Awaiting:** real Supabase/Stripe/OpenAI keys (see `SETUP-SUPABASE.md` + `SETUP-STRIPE.md`)

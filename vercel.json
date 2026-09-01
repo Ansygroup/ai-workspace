@@ -3,7 +3,7 @@
   "framework": "nextjs",
   "buildCommand": "next build",
   "devCommand": "next dev",
-  "installCommand": "pnpm install",
+  "installCommand": "pnpm install --ignore-scripts",
   "regions": ["iad1"],
   "crons": [
     { "path": "/api/cron/daily-reset", "schedule": "0 0 * * *" }

@@ -2,7 +2,22 @@
 
 This guide gets you from a fresh clone to a live product in ~15 minutes.
 
-## 0. Prerequisites
+## 0. One-click deploy (fastest)
+
+If you have all your API keys ready, you can deploy with one click:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR-USERNAME/ai-workspace&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY,STRIPE_SECRET_KEY,STRIPE_PUBLISHABLE_KEY,STRIPE_WEBHOOK_SECRET,STRIPE_PRICE_PRO_MONTHLY,STRIPE_PRICE_TEAM_MONTHLY,OPENAI_API_KEY,ADMIN_EMAILS,CRON_SECRET&envDescription=API%20keys%20required%20to%20run%20AI%20Workspace&envLink=https%3A%2F%2Fgithub.com%2FYOUR-USERNAME%2Fai-workspace%2Fblob%2Fmain%2FDEPLOY.md)
+
+Click the button above. Vercel will:
+1. Clone the repo
+2. Prompt you to fill in env vars
+3. Run the build
+4. Deploy to a preview URL
+5. Run the CI tests on every push
+
+> Note: the one-click button URL above uses a placeholder `YOUR-USERNAME`. After you push this repo to GitHub, replace it in this README with your actual GitHub username.
+
+## 0a. Prerequisites
 - Vercel account (free tier works, 100 deploys/day)
 - Supabase project (free tier works)
 - Stripe account (test mode is enough to start)
@@ -21,7 +36,7 @@ This guide gets you from a fresh clone to a live product in ~15 minutes.
    - Authorized redirect URI: `https://<REF>.supabase.co/auth/v1/callback`
 6. Push the schema:
    ```bash
-   pnpm install
+   pnpm install --ignore-scripts
    export SUPABASE_PROJECT_REF=xxxxxxxx
    export SUPABASE_ACCESS_TOKEN=sbp_...
    pnpm db:push
@@ -47,14 +62,22 @@ This guide gets you from a fresh clone to a live product in ~15 minutes.
    ```
 
 ## 3. Vercel deploy
+
+### Option A: One-click (recommended)
+
+Click the deploy button at the top of this file. Vercel will handle the rest.
+
+### Option B: CLI
+
 1. Install: `npm i -g vercel`
-2. From the project root:
+2. Login: `vercel login`
+3. From the project root:
    ```bash
    vercel
    ```
-3. In the Vercel dashboard for the project, add every env var from `.env.example` (use **Production**, **Preview**, and **Development** scopes so the webhook works in every env).
-4. Add one more env var: `CRON_SECRET` (any random string — protects `/api/cron/daily-reset`).
-5. Push to `main` (or `vercel --prod`) to deploy.
+4. In the Vercel dashboard for the project, add every env var from `.env.example` (use **Production**, **Preview**, and **Development** scopes so the webhook works in every env).
+5. Add one more env var: `CRON_SECRET` (any random string — protects `/api/cron/daily-reset`).
+6. Push to `main` (or `vercel --prod`) to deploy.
 
 ## 4. Verify
 - `https://<your-app>.vercel.app/` — landing renders
@@ -78,3 +101,4 @@ This guide gets you from a fresh clone to a live product in ~15 minutes.
 - **RLS error on insert** — check that the user is signed in and the migration ran. `pnpm db:status` confirms tables.
 - **Chat returns "AI not configured"** — `OPENAI_API_KEY` missing. Set it and redeploy.
 - **OAuth callback 404** — add the redirect URL to both Supabase and Google console.
+- **Vercel install fails** — `vercel.json` uses `pnpm install --ignore-scripts` to skip pnpm 11's strict postinstall check. If you fork the project, keep this flag.
