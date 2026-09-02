@@ -15,11 +15,22 @@ import {
   getUserTierAndCount,
 } from "@/lib/usage";
 import { streamChat, type ChatMessage } from "@/lib/ai/client";
+import { rateLimit, clientKey } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  // 0. Per-IP rate limit: 30 req/min (generous; user-tier limit is the real gate)
+  const ipKey = clientKey(req);
+  const rl = rateLimit(`chat:${ipKey}`, { limit: 30, windowMs: 60_000 });
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: `Too many requests. Try again in ${rl.retryAfterSec}s.` },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const supabase = await getSupabaseServer();
   if (!supabase) {
     return NextResponse.json({ error: "Auth not configured" }, { status: 503 });
