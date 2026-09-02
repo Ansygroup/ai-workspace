@@ -6,16 +6,17 @@ import { LoginForm } from "./login-form";
 export const metadata = { title: "Sign in" };
 
 interface Props {
-  searchParams: { next?: string; error?: string; message?: string };
+  searchParams: Promise<{ next?: string; error?: string; message?: string }>;
 }
 
 export default async function LoginPage({ searchParams }: Props) {
+  const params = await searchParams;
   const supabase = await getSupabaseServer();
   if (supabase) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (user) redirect(searchParams.next || "/app");
+    if (user) redirect(params.next || "/app");
   }
   return (
     <main className="min-h-screen flex items-center justify-center p-6">
@@ -25,11 +26,7 @@ export default async function LoginPage({ searchParams }: Props) {
           AI Workspace
         </Link>
         <h1 className="text-2xl font-semibold text-center mb-6">Sign in</h1>
-        <LoginForm
-          next={searchParams.next}
-          error={searchParams.error}
-          message={searchParams.message}
-        />
+        <LoginForm next={params.next} error={params.error} message={params.message} />
         <p className="text-sm text-muted-fg text-center mt-6">
           Don't have an account?{" "}
           <Link href="/signup" className="text-accent hover:underline">

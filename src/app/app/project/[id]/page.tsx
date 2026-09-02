@@ -6,7 +6,12 @@ import { ChatClient } from "./chat-client";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default async function ProjectPage({ params }: { params: { id: string } }) {
+export default async function ProjectPage({
+  params: paramsPromise,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const params = await paramsPromise;
   const supabase = await getSupabaseServer();
   if (!supabase) redirect("/login?next=/app");
   const {

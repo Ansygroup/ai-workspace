@@ -8,7 +8,8 @@ import { exportProject } from "@/lib/export";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const supabase = await getSupabaseServer();
   if (!supabase) {
     return NextResponse.json({ error: "Auth not configured" }, { status: 503 });
@@ -29,7 +30,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   const { data: project } = await supabase
     .from("projects")
     .select("id, name, description, created_at, updated_at, workspaces!inner(name, owner_id)")
-    .eq("id", params.id)
+    .eq("id", id)
     .single();
   if (!project) {
     return NextResponse.json({ error: "Project not found" }, { status: 404 });
@@ -38,7 +39,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   const { data: messages } = await supabase
     .from("messages")
     .select("role, content, created_at")
-    .eq("project_id", params.id)
+    .eq("project_id", id)
     .order("created_at", { ascending: true });
 
   const result = exportProject(

@@ -12,7 +12,7 @@ import { env, isSupabaseConfigured, isSupabaseServerConfigured } from "@/lib/env
 
 export async function getSupabaseServer() {
   if (!isSupabaseConfigured) return null;
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL!, env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: {

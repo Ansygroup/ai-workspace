@@ -7,7 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Plus, ArrowLeft, Trash2 } from "lucide-react";
 import { formatRelative } from "@/lib/utils";
 
-export default async function WorkspacePage({ params }: { params: { id: string } }) {
+export default async function WorkspacePage({
+  params: paramsPromise,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const params = await paramsPromise;
   const supabase = await getSupabaseServer();
   if (!supabase) redirect("/login?next=/app");
   const {
