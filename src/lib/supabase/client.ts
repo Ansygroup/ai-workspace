@@ -15,9 +15,6 @@ let cached: ReturnType<typeof createBrowserClient> | null = null;
 export function getSupabaseBrowser() {
   if (!isSupabaseConfigured) return null;
   if (cached) return cached;
-  cached = createBrowserClient(
-    env.NEXT_PUBLIC_SUPABASE_URL!,
-    env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  cached = createBrowserClient(env.NEXT_PUBLIC_SUPABASE_URL!, env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   return cached;
 }

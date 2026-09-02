@@ -43,9 +43,7 @@ export const isSupabaseServerConfigured = Boolean(
   isSupabaseConfigured && env.SUPABASE_SERVICE_ROLE_KEY
 );
 
-export const isStripeConfigured = Boolean(
-  env.STRIPE_SECRET_KEY && env.STRIPE_PUBLISHABLE_KEY
-);
+export const isStripeConfigured = Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PUBLISHABLE_KEY);
 
 export const isStripeWebhookConfigured = Boolean(env.STRIPE_WEBHOOK_SECRET);
 

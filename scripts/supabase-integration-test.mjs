@@ -64,16 +64,34 @@ test("supabase/server.ts uses cookies() and respects RLS", () => {
 // ─── 4. Migration creates all 6 tables ────────────────────────
 test("migration creates all 6 required tables", () => {
   const sql = readFileSync("supabase/migrations/20260101000000_init.sql", "utf8");
-  const tables = ["profiles", "workspaces", "projects", "messages", "subscriptions", "usage_events"];
+  const tables = [
+    "profiles",
+    "workspaces",
+    "projects",
+    "messages",
+    "subscriptions",
+    "usage_events",
+  ];
   for (const t of tables) {
-    assert.match(sql, new RegExp(`create table if not exists public\\.${t}`), `missing table: ${t}`);
+    assert.match(
+      sql,
+      new RegExp(`create table if not exists public\\.${t}`),
+      `missing table: ${t}`
+    );
   }
 });
 
 // ─── 5. RLS enabled on all 6 tables ───────────────────────────
 test("RLS is enabled on every table", () => {
   const sql = readFileSync("supabase/migrations/20260101000000_init.sql", "utf8");
-  const tables = ["profiles", "workspaces", "projects", "messages", "subscriptions", "usage_events"];
+  const tables = [
+    "profiles",
+    "workspaces",
+    "projects",
+    "messages",
+    "subscriptions",
+    "usage_events",
+  ];
   for (const t of tables) {
     assert.match(
       sql,
@@ -86,7 +104,14 @@ test("RLS is enabled on every table", () => {
 // ─── 6. RLS policies for every table ──────────────────────────
 test("every table has at least one RLS policy", () => {
   const sql = readFileSync("supabase/migrations/20260101000000_init.sql", "utf8");
-  const tables = ["profiles", "workspaces", "projects", "messages", "subscriptions", "usage_events"];
+  const tables = [
+    "profiles",
+    "workspaces",
+    "projects",
+    "messages",
+    "subscriptions",
+    "usage_events",
+  ];
   for (const t of tables) {
     // Match the pattern: "create policy" appearing for this table
     // We use a looser check: at least one policy mentions the table
@@ -111,7 +136,11 @@ test("usage.ts reads subscriptions and counts usage_events", () => {
   const usageSrc = readFileSync("src/lib/usage.ts", "utf8");
   assert.match(usageSrc, /\.from\("subscriptions"\)/, "must query subscriptions table");
   assert.match(usageSrc, /\.from\("usage_events"\)/, "must query usage_events table");
-  assert.match(usageSrc, /in\("status",\s*\["active",\s*"trialing"\]\)/, "must filter active/trialing subs");
+  assert.match(
+    usageSrc,
+    /in\("status",\s*\["active",\s*"trialing"\]\)/,
+    "must filter active/trialing subs"
+  );
   assert.match(usageSrc, /FREE_TIER_DAILY_PROMPTS/, "must reference FREE_TIER_DAILY_PROMPTS");
 });
 
@@ -119,7 +148,11 @@ test("usage.ts reads subscriptions and counts usage_events", () => {
 test("middleware uses isSupabaseConfigured to gate auth", () => {
   const mwSrc = readFileSync("src/middleware.ts", "utf8");
   assert.match(mwSrc, /isSupabaseConfigured/, "middleware must import isSupabaseConfigured");
-  assert.match(mwSrc, /setup-required/, "middleware must redirect to /setup-required when not configured");
+  assert.match(
+    mwSrc,
+    /setup-required/,
+    "middleware must redirect to /setup-required when not configured"
+  );
   assert.match(mwSrc, /auth\.getUser/, "middleware must check auth.getUser when configured");
 });
 
@@ -135,9 +168,19 @@ test("db-push uses the Supabase Management API (not SQL over REST)", () => {
 // ─── 11. db-status pings all 6 tables ─────────────────────────
 test("db-status verifies all 6 tables exist", () => {
   const statusSrc = readFileSync("scripts/db-status.mjs", "utf8");
-  const tables = ["profiles", "workspaces", "projects", "messages", "subscriptions", "usage_events"];
+  const tables = [
+    "profiles",
+    "workspaces",
+    "projects",
+    "messages",
+    "subscriptions",
+    "usage_events",
+  ];
   for (const t of tables) {
-    assert.ok(statusSrc.includes(`"${t}"`) || statusSrc.includes(`'${t}'`), `db-status missing ${t}`);
+    assert.ok(
+      statusSrc.includes(`"${t}"`) || statusSrc.includes(`'${t}'`),
+      `db-status missing ${t}`
+    );
   }
 });
 

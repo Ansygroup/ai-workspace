@@ -5,7 +5,5 @@
   "devCommand": "next dev",
   "installCommand": "pnpm install --ignore-scripts",
   "regions": ["iad1"],
-  "crons": [
-    { "path": "/api/cron/daily-reset", "schedule": "0 0 * * *" }
-  ]
+  "crons": [{ "path": "/api/cron/daily-reset", "schedule": "0 0 * * *" }]
 }

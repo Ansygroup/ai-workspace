@@ -6,7 +6,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export async function DashboardHeader() {
   const supabase = await getSupabaseServer();
-  const { data: { user } } = (await supabase?.auth.getUser()) ?? { data: { user: null } };
+  const {
+    data: { user },
+  } = (await supabase?.auth.getUser()) ?? { data: { user: null } };
 
   if (!user) return null;
 
@@ -25,7 +27,9 @@ export async function DashboardHeader() {
         </Link>
         <div className="flex items-center gap-2">
           <Link href="/app/settings" className="hidden sm:inline-flex">
-            <Button variant="ghost" size="sm"><Settings className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="sm">
+              <Settings className="h-4 w-4" />
+            </Button>
           </Link>
           <ThemeToggle />
           <div className="flex items-center gap-2 text-sm">

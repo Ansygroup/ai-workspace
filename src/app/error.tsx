@@ -24,13 +24,13 @@ export default function Error({
         {error.message || "An unexpected error occurred. Please try again."}
       </p>
       {error.digest && (
-        <p className="text-xs text-muted-fg mt-2 font-mono">
-          Error ID: {error.digest}
-        </p>
+        <p className="text-xs text-muted-fg mt-2 font-mono">Error ID: {error.digest}</p>
       )}
       <div className="mt-8 flex items-center justify-center gap-3">
         <Button onClick={reset}>Try again</Button>
-        <Link href="/"><Button variant="ghost">Back to home</Button></Link>
+        <Link href="/">
+          <Button variant="ghost">Back to home</Button>
+        </Link>
       </div>
     </main>
   );

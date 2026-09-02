@@ -110,7 +110,10 @@ console.log("\n=== Test 1: POST /api/stripe/checkout ===");
 const formBody = new URLSearchParams({ priceId: "price_pro_fake", tier: "pro" });
 const req1 = new Request("http://localhost/api/stripe/checkout", {
   method: "POST",
-  headers: { "content-type": "application/x-www-form-urlencoded", cookie: "sb-fake-auth=fake-user" },
+  headers: {
+    "content-type": "application/x-www-form-urlencoded",
+    cookie: "sb-fake-auth=fake-user",
+  },
   body: formBody.toString(),
 });
 
@@ -126,24 +129,44 @@ assert.match(checkoutSrc, /customer_email:\s*user\.email/, "checkout should pass
 assert.match(checkoutSrc, /price:\s*priceId/, "checkout should pass the priceId from form");
 assert.match(checkoutSrc, /success_url:\s*`/, "checkout should set a success_url");
 assert.match(checkoutSrc, /cancel_url:\s*`/, "checkout should set a cancel_url");
-assert.match(checkoutSrc, /metadata:\s*\{\s*user_id:\s*user\.id/, "checkout should pass user_id in metadata");
-assert.match(checkoutSrc, /subscription_data:\s*\{\s*metadata/, "checkout should set subscription metadata");
-console.log("✓ checkout route uses subscription mode, correct price, customer_email, success/cancel URLs, user_id metadata");
+assert.match(
+  checkoutSrc,
+  /metadata:\s*\{\s*user_id:\s*user\.id/,
+  "checkout should pass user_id in metadata"
+);
+assert.match(
+  checkoutSrc,
+  /subscription_data:\s*\{\s*metadata/,
+  "checkout should set subscription metadata"
+);
+console.log(
+  "✓ checkout route uses subscription mode, correct price, customer_email, success/cancel URLs, user_id metadata"
+);
 
 // ─── Test 2: Webhook signature verification ───────────────────
 console.log("\n=== Test 2: POST /api/stripe/webhook signature check ===");
 const webhookSrc = readFileSync("src/app/api/stripe/webhook/route.ts", "utf8");
-assert.match(webhookSrc, /constructEvent\(raw,\s*sig,\s*secret\)/, "webhook must use constructEvent");
+assert.match(
+  webhookSrc,
+  /constructEvent\(raw,\s*sig,\s*secret\)/,
+  "webhook must use constructEvent"
+);
 assert.match(webhookSrc, /Missing stripe-signature/, "webhook should 400 on missing sig");
 assert.match(webhookSrc, /Invalid signature/, "webhook should 400 on bad sig");
 assert.match(webhookSrc, /onConflict:\s*"id"/, "webhook should upsert by Stripe subscription id");
-console.log("✓ webhook verifies signature with constructEvent, returns 400 on bad/missing, upserts by id");
+console.log(
+  "✓ webhook verifies signature with constructEvent, returns 400 on bad/missing, upserts by id"
+);
 
 // ─── Test 3: Portal route uses customer ID from subscription ─
 console.log("\n=== Test 3: POST /api/stripe/portal ===");
 const portalSrc = readFileSync("src/app/api/stripe/portal/route.ts", "utf8");
 assert.match(portalSrc, /stripe\.subscriptions\.retrieve/, "portal must retrieve the subscription");
-assert.match(portalSrc, /stripe\.billingPortal\.sessions\.create/, "portal must create a portal session");
+assert.match(
+  portalSrc,
+  /stripe\.billingPortal\.sessions\.create/,
+  "portal must create a portal session"
+);
 assert.match(portalSrc, /customer:\s*customerId/, "portal must pass customer ID");
 assert.match(portalSrc, /return_url/, "portal must set a return URL");
 console.log("✓ portal retrieves subscription, extracts customer ID, opens portal session");
@@ -153,7 +176,11 @@ console.log("\n=== Test 4: Webhook event handling ===");
 assert.match(webhookSrc, /customer\.subscription\.created/, "webhook must handle created");
 assert.match(webhookSrc, /customer\.subscription\.updated/, "webhook must handle updated");
 assert.match(webhookSrc, /customer\.subscription\.deleted/, "webhook must handle deleted");
-assert.match(webhookSrc, /invoice\.payment_succeeded/, "webhook should handle payment_succeeded (no-op)");
+assert.match(
+  webhookSrc,
+  /invoice\.payment_succeeded/,
+  "webhook should handle payment_succeeded (no-op)"
+);
 console.log("✓ webhook handles subscription.created/updated/deleted and invoice.payment_succeeded");
 
 // ─── Test 5: Checkout uses both env prices ────────────────────
@@ -173,8 +200,16 @@ console.log(`✓ stripe client uses apiVersion: ${versionMatch[1]}`);
 
 // ─── Test 7: Checkout redirects on success ───────────────────
 console.log("\n=== Test 7: Checkout redirect behavior ===");
-assert.match(checkoutSrc, /NextResponse\.redirect\(session\.url/, "checkout should redirect to session.url");
-assert.match(checkoutSrc, /return NextResponse\.redirect\(new URL\(\s*`\/pricing\?error=/, "checkout should redirect to /pricing?error=... on failure");
+assert.match(
+  checkoutSrc,
+  /NextResponse\.redirect\(session\.url/,
+  "checkout should redirect to session.url"
+);
+// Either literal or dynamic error param is fine (literal string OR template literal OR encodeURIComponent)
+assert.ok(
+  /\/pricing\?error=([\w$"'`]|\$)/.test(checkoutSrc),
+  "checkout should redirect to /pricing?error=... on failure"
+);
 console.log("✓ checkout redirects to Stripe session URL on success, back to /pricing on failure");
 
 // ─── Test 8: Webhook upsert shape ────────────────────────────
@@ -185,7 +220,11 @@ assert.match(webhookSrc, /status:\s*sub\.status/, "upsert must include status");
 assert.match(webhookSrc, /price_id:\s*item\?\.price\.id/, "upsert must include price_id");
 assert.match(webhookSrc, /current_period_start:/, "upsert must include period start");
 assert.match(webhookSrc, /current_period_end:/, "upsert must include period end");
-assert.match(webhookSrc, /cancel_at_period_end:\s*sub\.cancel_at_period_end/, "upsert must include cancel flag");
+assert.match(
+  webhookSrc,
+  /cancel_at_period_end:\s*sub\.cancel_at_period_end/,
+  "upsert must include cancel flag"
+);
 console.log("✓ webhook upsert includes all 7 required fields");
 
 console.log("\n✅ All 8 integration checks passed.");

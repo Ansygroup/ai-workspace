@@ -38,6 +38,7 @@ Then back in this chat, send me the message **"gh auth done"** and I'll continue
 4. Copy the token (starts with `ghp_...`)
 
 Then send me:
+
 ```
 GITHUB_USERNAME=your-username
 GITHUB_REPO=ai-workspace
@@ -49,6 +50,7 @@ I'll use these to push. The token is used for the URL only and not stored anywhe
 ## Step 3: Push
 
 After auth, the agent will:
+
 1. Add the remote: `git remote add origin https://github.com/<USER>/ai-workspace.git`
 2. Push: `git push -u origin main`
 3. Verify: open the repo URL in your browser
@@ -85,6 +87,7 @@ Two options:
 ### Option 4b: Vercel CLI (after `gh auth login`)
 
 In a new terminal:
+
 ```bash
 vercel login
 # Browser opens, authorize
@@ -99,6 +102,7 @@ vercel --prod
 ## Step 5: Update Stripe webhook URL
 
 Once you have a Vercel URL (`https://ai-workspace-<hash>.vercel.app`):
+
 1. Open https://dashboard.stripe.com/test/webhooks
 2. Click your existing endpoint
 3. Update the URL to: `https://<your-vercel-app>.vercel.app/api/stripe/webhook`
@@ -115,6 +119,7 @@ Once you have a Vercel URL (`https://ai-workspace-<hash>.vercel.app`):
 - Check Stripe Dashboard → Events for webhook delivery
 
 ## Why the agent can't do this
+
 - `gh auth login` opens a browser tab for OAuth — agent has no interactive browser
 - `vercel login` does the same
 - PATs are sensitive secrets; sending them in chat is fine, but the agent should only use them for the explicit push, not store them

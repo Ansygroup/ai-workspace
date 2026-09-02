@@ -12,7 +12,9 @@ export const metadata = { title: "Settings" };
 export default async function SettingsPage() {
   const supabase = await getSupabaseServer();
   if (!supabase) redirect("/login?next=/app/settings");
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/app/settings");
 
   const { data: sub } = await supabase
@@ -37,7 +39,9 @@ export default async function SettingsPage() {
               <CardDescription>{user.email}</CardDescription>
             </CardHeader>
             <form action="/api/auth/logout" method="post" className="mt-4">
-              <Button type="submit" variant="secondary">Sign out</Button>
+              <Button type="submit" variant="secondary">
+                Sign out
+              </Button>
             </form>
           </Card>
 
@@ -54,7 +58,9 @@ export default async function SettingsPage() {
                       <span className="font-semibold capitalize">
                         {sub.price_id === process.env.STRIPE_PRICE_TEAM_MONTHLY ? "Team" : "Pro"}
                       </span>
-                      <Badge variant={sub.status === "active" ? "success" : "warn"}>{sub.status}</Badge>
+                      <Badge variant={sub.status === "active" ? "success" : "warn"}>
+                        {sub.status}
+                      </Badge>
                     </div>
                     {sub.current_period_end && (
                       <p className="text-sm text-muted-fg mt-1">
@@ -72,11 +78,15 @@ export default async function SettingsPage() {
               </div>
               <div className="flex gap-2">
                 {!sub && isStripeConfigured && (
-                  <Link href="/pricing"><Button>Upgrade</Button></Link>
+                  <Link href="/pricing">
+                    <Button>Upgrade</Button>
+                  </Link>
                 )}
                 {sub && isStripeConfigured && (
                   <form action="/api/stripe/portal" method="post">
-                    <Button type="submit" variant="secondary">Manage billing</Button>
+                    <Button type="submit" variant="secondary">
+                      Manage billing
+                    </Button>
                   </form>
                 )}
               </div>

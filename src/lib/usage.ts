@@ -33,11 +33,12 @@ export async function getUserTierAndCount(
     .maybeSingle();
 
   const tier: Tier =
-    sub?.price_id && (sub.price_id === process.env.STRIPE_PRICE_TEAM_MONTHLY || sub.status === "trialing")
+    sub?.price_id &&
+    (sub.price_id === process.env.STRIPE_PRICE_TEAM_MONTHLY || sub.status === "trialing")
       ? "team"
       : sub
-      ? "pro"
-      : "free";
+        ? "pro"
+        : "free";
 
   const today = new Date();
   today.setUTCHours(0, 0, 0, 0);
@@ -56,7 +57,9 @@ export async function getUserTierAndCount(
   };
 }
 
-export async function canSendPrompt(userId: string): Promise<{ allowed: boolean; reason?: string; remaining: number }> {
+export async function canSendPrompt(
+  userId: string
+): Promise<{ allowed: boolean; reason?: string; remaining: number }> {
   const { tier, promptsUsedToday, dailyLimit } = await getUserTierAndCount(userId);
   if (tier !== "free") return { allowed: true, remaining: Number.POSITIVE_INFINITY };
   const remaining = Math.max(0, dailyLimit - promptsUsedToday);

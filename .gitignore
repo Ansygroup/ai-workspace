@@ -39,3 +39,6 @@ Thumbs.db
 # supabase
 supabase/.branches
 supabase/.temp
+
+# husky
+.husky/_

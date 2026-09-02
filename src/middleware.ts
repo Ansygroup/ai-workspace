@@ -10,9 +10,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured } from "@/lib/env";
 
 const PUBLIC_PATHS = [
-  "/", "/pricing", "/login", "/signup", "/auth",
+  "/",
+  "/pricing",
+  "/login",
+  "/signup",
+  "/auth",
   "/setup-required",
-  "/api/auth", "/api/stripe/webhook", "/api/health",
+  "/api/auth",
+  "/api/stripe/webhook",
+  "/api/health",
 ];
 
 export async function middleware(req: NextRequest) {
@@ -33,7 +39,9 @@ export async function middleware(req: NextRequest) {
 
   const { getSupabaseServer } = await import("@/lib/supabase/server");
   const supabase = await getSupabaseServer();
-  const { data: { user } } = await supabase!.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase!.auth.getUser();
   if (!user) {
     const url = req.nextUrl.clone();
     url.pathname = "/login";

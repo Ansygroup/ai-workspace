@@ -50,19 +50,45 @@ export function SignupForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      {message && <p className="text-sm text-success bg-success/10 border border-success/30 rounded-md p-3">{message}</p>}
-      {error && <p className="text-sm text-danger bg-danger/10 border border-danger/30 rounded-md p-3">{error}</p>}
+      {message && (
+        <p className="text-sm text-success bg-success/10 border border-success/30 rounded-md p-3">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p className="text-sm text-danger bg-danger/10 border border-danger/30 rounded-md p-3">
+          {error}
+        </p>
+      )}
       <div>
         <label className="text-sm font-medium mb-1.5 block">Name</label>
-        <Input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          autoComplete="name"
+        />
       </div>
       <div>
         <label className="text-sm font-medium mb-1.5 block">Email</label>
-        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+        <Input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          autoComplete="email"
+        />
       </div>
       <div>
         <label className="text-sm font-medium mb-1.5 block">Password</label>
-        <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" minLength={6} />
+        <Input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          autoComplete="new-password"
+          minLength={6}
+        />
         <p className="text-xs text-muted-fg mt-1">Minimum 6 characters.</p>
       </div>
       <Button type="submit" className="w-full" disabled={loading}>

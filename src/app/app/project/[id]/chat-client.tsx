@@ -5,9 +5,20 @@ import { Button } from "@/components/ui/button";
 import { Send, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Msg = { id?: string; role: "user" | "assistant" | "system"; content: string; createdAt?: string };
+type Msg = {
+  id?: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  createdAt?: string;
+};
 
-export function ChatClient({ projectId, initialMessages }: { projectId: string; initialMessages: Msg[] }) {
+export function ChatClient({
+  projectId,
+  initialMessages,
+}: {
+  projectId: string;
+  initialMessages: Msg[];
+}) {
   const [messages, setMessages] = useState<Msg[]>(initialMessages);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -77,7 +88,10 @@ export function ChatClient({ projectId, initialMessages }: { projectId: string; 
           </div>
         )}
         {messages.map((m, i) => (
-          <div key={m.id ?? i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
+          <div
+            key={m.id ?? i}
+            className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}
+          >
             <div
               className={cn(
                 "max-w-[80%] rounded-lg px-4 py-2.5 text-sm",
@@ -89,9 +103,7 @@ export function ChatClient({ projectId, initialMessages }: { projectId: string; 
           </div>
         ))}
       </div>
-      {error && (
-        <div className="px-6 py-2 text-sm text-danger bg-danger/10 border-t">{error}</div>
-      )}
+      {error && <div className="px-6 py-2 text-sm text-danger bg-danger/10 border-t">{error}</div>}
       <form onSubmit={onSend} className="border-t p-3 flex items-center gap-2">
         <textarea
           value={input}

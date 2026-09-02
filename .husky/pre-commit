@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Husky pre-commit hook — runs lint-staged on staged files.
+# Installed by `pnpm prepare` (auto-runs after pnpm install in CI/dev).
+
+. "$(dirname -- "$0")/_/husky.sh"
+
+npx --no-install lint-staged

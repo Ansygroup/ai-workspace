@@ -38,7 +38,11 @@ describe("getUserTierAndCount", () => {
   it("returns 'pro' when subscription is active and price is PRO", async () => {
     process.env.STRIPE_PRICE_TEAM_MONTHLY = "price_team_x";
     fromMock
-      .mockReturnValueOnce(chainable({ maybeSingle: { data: { status: "active", price_id: "price_pro_x" }, error: null } }))
+      .mockReturnValueOnce(
+        chainable({
+          maybeSingle: { data: { status: "active", price_id: "price_pro_x" }, error: null },
+        })
+      )
       .mockReturnValueOnce(chainable({ count: { count: 0, data: null, error: null } }));
     const result = await getUserTierAndCount("user-2");
     expect(result.tier).toBe("pro");
@@ -48,7 +52,11 @@ describe("getUserTierAndCount", () => {
   it("returns 'team' when subscription price matches TEAM price", async () => {
     process.env.STRIPE_PRICE_TEAM_MONTHLY = "price_team_x";
     fromMock
-      .mockReturnValueOnce(chainable({ maybeSingle: { data: { status: "active", price_id: "price_team_x" }, error: null } }))
+      .mockReturnValueOnce(
+        chainable({
+          maybeSingle: { data: { status: "active", price_id: "price_team_x" }, error: null },
+        })
+      )
       .mockReturnValueOnce(chainable({ count: { count: 0, data: null, error: null } }));
     const result = await getUserTierAndCount("user-team");
     expect(result.tier).toBe("team");
@@ -83,7 +91,11 @@ describe("canSendPrompt", () => {
   it("always allows paid users (no limit)", async () => {
     process.env.STRIPE_PRICE_TEAM_MONTHLY = "price_team_x";
     fromMock
-      .mockReturnValueOnce(chainable({ maybeSingle: { data: { status: "active", price_id: "price_pro_x" }, error: null } }))
+      .mockReturnValueOnce(
+        chainable({
+          maybeSingle: { data: { status: "active", price_id: "price_pro_x" }, error: null },
+        })
+      )
       .mockReturnValueOnce(chainable({ count: { count: 999, data: null, error: null } }));
     const result = await canSendPrompt("user-5");
     expect(result.allowed).toBe(true);

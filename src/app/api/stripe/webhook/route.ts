@@ -50,7 +50,11 @@ export async function POST(req: NextRequest) {
           if (typeof sub.customer === "string") {
             const customer = await stripe.customers.retrieve(sub.customer);
             if (customer && !customer.deleted && customer.email) {
-              const { data: profile } = await supabase.from("profiles").select("id").eq("email", customer.email).maybeSingle();
+              const { data: profile } = await supabase
+                .from("profiles")
+                .select("id")
+                .eq("email", customer.email)
+                .maybeSingle();
               if (profile) {
                 await upsertSubscription(supabase, sub, profile.id);
               }
@@ -88,7 +92,10 @@ async function upsertSubscription(
       user_id: userId,
       status: sub.status,
       price_id: item?.price.id ?? null,
-      product_id: typeof item?.price.product === "string" ? item.price.product : item?.price.product.id ?? null,
+      product_id:
+        typeof item?.price.product === "string"
+          ? item.price.product
+          : (item?.price.product.id ?? null),
       current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
       current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
       cancel_at_period_end: sub.cancel_at_period_end,

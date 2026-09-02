@@ -12,7 +12,9 @@ interface Props {
 export default async function LoginPage({ searchParams }: Props) {
   const supabase = await getSupabaseServer();
   if (supabase) {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) redirect(searchParams.next || "/app");
   }
   return (
@@ -23,9 +25,16 @@ export default async function LoginPage({ searchParams }: Props) {
           AI Workspace
         </Link>
         <h1 className="text-2xl font-semibold text-center mb-6">Sign in</h1>
-        <LoginForm next={searchParams.next} error={searchParams.error} message={searchParams.message} />
+        <LoginForm
+          next={searchParams.next}
+          error={searchParams.error}
+          message={searchParams.message}
+        />
         <p className="text-sm text-muted-fg text-center mt-6">
-          Don't have an account? <Link href="/signup" className="text-accent hover:underline">Sign up</Link>
+          Don't have an account?{" "}
+          <Link href="/signup" className="text-accent hover:underline">
+            Sign up
+          </Link>
         </p>
       </div>
     </main>

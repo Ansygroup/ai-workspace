@@ -8,7 +8,12 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseServer } from "@/lib/supabase/server";
-import { canSendPrompt, recordPrompt, FREE_TIER_DAILY_PROMPTS, getUserTierAndCount } from "@/lib/usage";
+import {
+  canSendPrompt,
+  recordPrompt,
+  FREE_TIER_DAILY_PROMPTS,
+  getUserTierAndCount,
+} from "@/lib/usage";
 import { streamChat, type ChatMessage } from "@/lib/ai/client";
 
 export const runtime = "nodejs";
@@ -19,7 +24,9 @@ export async function POST(req: NextRequest) {
   if (!supabase) {
     return NextResponse.json({ error: "Auth not configured" }, { status: 503 });
   }
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -104,7 +111,10 @@ export async function POST(req: NextRequest) {
 
   // 7. Send the client stream back, with a header so the UI can show remaining prompts
   const { tier, promptsUsedToday } = await getUserTierAndCount(user.id);
-  const remaining = tier === "free" ? Math.max(0, FREE_TIER_DAILY_PROMPTS - promptsUsedToday) : Number.POSITIVE_INFINITY;
+  const remaining =
+    tier === "free"
+      ? Math.max(0, FREE_TIER_DAILY_PROMPTS - promptsUsedToday)
+      : Number.POSITIVE_INFINITY;
   return new Response(clientStream, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",

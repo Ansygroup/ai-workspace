@@ -38,18 +38,18 @@ pnpm dev                        # http://localhost:3000
 
 ### Required env vars
 
-| Key | Where to get it |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project settings → API |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | same |
-| `SUPABASE_SERVICE_ROLE_KEY` | same (server-only, never expose) |
-| `STRIPE_SECRET_KEY` | Stripe dashboard → API keys (test mode) |
-| `STRIPE_PUBLISHABLE_KEY` | same |
-| `STRIPE_WEBHOOK_SECRET` | `stripe listen` prints it; or set in Stripe dashboard |
-| `STRIPE_PRICE_PRO_MONTHLY` | Create Pro $19/mo product → copy price ID |
-| `STRIPE_PRICE_TEAM_MONTHLY` | Create Team $49/mo product → copy price ID |
-| `OPENAI_API_KEY` (or any OpenAI-compatible key) | optional — chat shows a friendly message if missing |
-| `ADMIN_EMAILS` | your email, comma-separated, for `/admin` |
+| Key                                             | Where to get it                                       |
+| ----------------------------------------------- | ----------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`                      | Supabase project settings → API                       |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                 | same                                                  |
+| `SUPABASE_SERVICE_ROLE_KEY`                     | same (server-only, never expose)                      |
+| `STRIPE_SECRET_KEY`                             | Stripe dashboard → API keys (test mode)               |
+| `STRIPE_PUBLISHABLE_KEY`                        | same                                                  |
+| `STRIPE_WEBHOOK_SECRET`                         | `stripe listen` prints it; or set in Stripe dashboard |
+| `STRIPE_PRICE_PRO_MONTHLY`                      | Create Pro $19/mo product → copy price ID             |
+| `STRIPE_PRICE_TEAM_MONTHLY`                     | Create Team $49/mo product → copy price ID            |
+| `OPENAI_API_KEY` (or any OpenAI-compatible key) | optional — chat shows a friendly message if missing   |
+| `ADMIN_EMAILS`                                  | your email, comma-separated, for `/admin`             |
 
 See `DEPLOY.md` for the production deploy walkthrough.
 

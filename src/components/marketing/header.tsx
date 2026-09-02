@@ -12,10 +12,18 @@ export function MarketingHeader() {
           {env.NEXT_PUBLIC_APP_NAME}
         </Link>
         <nav className="flex items-center gap-2">
-          <Link href="/pricing" className="text-sm text-muted-fg hover:text-fg px-3">Pricing</Link>
+          <Link href="/pricing" className="text-sm text-muted-fg hover:text-fg px-3">
+            Pricing
+          </Link>
           <ThemeToggle />
-          <Link href="/login"><Button variant="ghost" size="sm">Sign in</Button></Link>
-          <Link href="/signup"><Button size="sm">Get started</Button></Link>
+          <Link href="/login">
+            <Button variant="ghost" size="sm">
+              Sign in
+            </Button>
+          </Link>
+          <Link href="/signup">
+            <Button size="sm">Get started</Button>
+          </Link>
         </nav>
       </div>
     </header>

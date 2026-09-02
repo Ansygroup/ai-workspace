@@ -5,7 +5,9 @@ import { slugify } from "@/lib/utils";
 export async function POST(req: NextRequest) {
   const supabase = await getSupabaseServer();
   if (!supabase) return NextResponse.json({ error: "Not configured" }, { status: 503 });
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) return NextResponse.redirect(new URL("/login", req.url), { status: 303 });
 
   // Accept optional form-encoded name (so the form action can be a plain <form>)

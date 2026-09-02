@@ -21,8 +21,8 @@ export default async function DashboardHome() {
             <CardHeader>
               <CardTitle>Supabase not configured</CardTitle>
               <CardDescription>
-                Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY
-                in <code>.env.local</code>, then restart the dev server.
+                Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and
+                SUPABASE_SERVICE_ROLE_KEY in <code>.env.local</code>, then restart the dev server.
               </CardDescription>
             </CardHeader>
           </Card>
@@ -31,7 +31,9 @@ export default async function DashboardHome() {
     );
   }
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/app");
 
   const { data: workspaces } = await supabase
@@ -42,7 +44,8 @@ export default async function DashboardHome() {
 
   const { tier, promptsUsedToday, dailyLimit } = await getUserTierAndCount(user.id);
   const limitDisplay = tier === "free" ? dailyLimit : "∞";
-  const limitClass = tier === "free" && promptsUsedToday >= FREE_TIER_DAILY_PROMPTS ? "badge-warn" : "badge-accent";
+  const limitClass =
+    tier === "free" && promptsUsedToday >= FREE_TIER_DAILY_PROMPTS ? "badge-warn" : "badge-accent";
 
   return (
     <>
@@ -71,7 +74,10 @@ export default async function DashboardHome() {
               <Sparkles className="h-8 w-8 text-accent" />
             </div>
             {tier === "free" && (
-              <Link href="/pricing" className="text-sm text-accent hover:underline mt-2 inline-block">
+              <Link
+                href="/pricing"
+                className="text-sm text-accent hover:underline mt-2 inline-block"
+              >
                 Upgrade to Pro →
               </Link>
             )}
@@ -81,7 +87,8 @@ export default async function DashboardHome() {
               <div>
                 <p className="text-sm text-muted-fg">Prompts today</p>
                 <p className="text-2xl font-semibold">
-                  {promptsUsedToday} <span className="text-muted-fg text-base">/ {limitDisplay}</span>
+                  {promptsUsedToday}{" "}
+                  <span className="text-muted-fg text-base">/ {limitDisplay}</span>
                 </p>
               </div>
               <Badge className={limitClass}>{tier === "free" ? "Free" : "Unlimited"}</Badge>
@@ -107,7 +114,9 @@ export default async function DashboardHome() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h3 className="font-semibold">{ws.name}</h3>
-                      {ws.description && <p className="text-sm text-muted-fg mt-1 line-clamp-2">{ws.description}</p>}
+                      {ws.description && (
+                        <p className="text-sm text-muted-fg mt-1 line-clamp-2">{ws.description}</p>
+                      )}
                     </div>
                     <MessageSquare className="h-4 w-4 text-muted-fg shrink-0" />
                   </div>
@@ -122,10 +131,14 @@ export default async function DashboardHome() {
           <Card>
             <CardHeader>
               <CardTitle>No workspaces yet</CardTitle>
-              <CardDescription>Create your first workspace to start chatting with AI.</CardDescription>
+              <CardDescription>
+                Create your first workspace to start chatting with AI.
+              </CardDescription>
             </CardHeader>
             <form action="/api/workspaces" method="post" className="mt-4">
-              <Button type="submit"><Plus className="h-4 w-4" /> Create workspace</Button>
+              <Button type="submit">
+                <Plus className="h-4 w-4" /> Create workspace
+              </Button>
             </form>
           </Card>
         )}

@@ -12,15 +12,24 @@ import { env } from "@/lib/env";
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
   if (!stripe) {
-    return NextResponse.redirect(new URL("/pricing?error=stripe_not_configured", req.url), { status: 303 });
+    return NextResponse.redirect(new URL("/pricing?error=stripe_not_configured", req.url), {
+      status: 303,
+    });
   }
   const supabase = await getSupabaseServer();
   if (!supabase) {
-    return NextResponse.redirect(new URL("/pricing?error=auth_not_configured", req.url), { status: 303 });
+    return NextResponse.redirect(new URL("/pricing?error=auth_not_configured", req.url), {
+      status: 303,
+    });
   }
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user || !user.email) {
-    return NextResponse.redirect(new URL("/login?next=/pricing&message=Sign+in+to+subscribe", req.url), { status: 303 });
+    return NextResponse.redirect(
+      new URL("/login?next=/pricing&message=Sign+in+to+subscribe", req.url),
+      { status: 303 }
+    );
   }
 
   const ct = req.headers.get("content-type") || "";
@@ -59,10 +68,15 @@ export async function POST(req: NextRequest) {
       subscription_data: { metadata: { user_id: user.id } },
     });
     if (!session.url) {
-      return NextResponse.redirect(new URL("/pricing?error=no_session_url", req.url), { status: 303 });
+      return NextResponse.redirect(new URL("/pricing?error=no_session_url", req.url), {
+        status: 303,
+      });
     }
     return NextResponse.redirect(session.url, { status: 303 });
   } catch (e: any) {
-    return NextResponse.redirect(new URL(`/pricing?error=${encodeURIComponent(e?.message || "stripe_error")}`, req.url), { status: 303 });
+    return NextResponse.redirect(
+      new URL(`/pricing?error=${encodeURIComponent(e?.message || "stripe_error")}`, req.url),
+      { status: 303 }
+    );
   }
 }

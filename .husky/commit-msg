@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Husky commit-msg hook — enforces Conventional Commits format.
+# Run `pnpm commit` to use commitizen (optional, not installed by default).
+
+. "$(dirname -- "$0")/_/husky.sh"
+
+npx --no-install commitlint --edit "$1"

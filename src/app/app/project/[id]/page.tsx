@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 export default async function ProjectPage({ params }: { params: { id: string } }) {
   const supabase = await getSupabaseServer();
   if (!supabase) redirect("/login?next=/app");
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect(`/login?next=/app/project/${params.id}`);
 
   // Fetch project + ensure it belongs to a workspace the user owns
@@ -32,7 +34,10 @@ export default async function ProjectPage({ params }: { params: { id: string } }
       <main className="container py-6 h-[calc(100vh-3.5rem)] flex flex-col">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <Link href={`/app/workspace/${(project as any).workspace_id}`} className="text-sm text-muted-fg hover:text-fg inline-flex items-center gap-1">
+            <Link
+              href={`/app/workspace/${(project as any).workspace_id}`}
+              className="text-sm text-muted-fg hover:text-fg inline-flex items-center gap-1"
+            >
               <ArrowLeft className="h-3 w-3" /> {(project as any).workspaces.name}
             </Link>
             <h1 className="text-2xl font-bold mt-1">{project.name}</h1>

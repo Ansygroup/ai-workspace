@@ -8,7 +8,9 @@ export const metadata = { title: "Sign up" };
 export default async function SignupPage() {
   const supabase = await getSupabaseServer();
   if (supabase) {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) redirect("/app");
   }
   return (
@@ -19,10 +21,15 @@ export default async function SignupPage() {
           AI Workspace
         </Link>
         <h1 className="text-2xl font-semibold text-center mb-2">Create your account</h1>
-        <p className="text-sm text-muted-fg text-center mb-6">5 free prompts a day. No card required.</p>
+        <p className="text-sm text-muted-fg text-center mb-6">
+          5 free prompts a day. No card required.
+        </p>
         <SignupForm />
         <p className="text-sm text-muted-fg text-center mt-6">
-          Already have an account? <Link href="/login" className="text-accent hover:underline">Sign in</Link>
+          Already have an account?{" "}
+          <Link href="/login" className="text-accent hover:underline">
+            Sign in
+          </Link>
         </p>
       </div>
     </main>

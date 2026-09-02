@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { env, isAdminEmail, isSupabaseConfigured, isStripeConfigured, isAIConfigured, FREE_TIER_DAILY_PROMPTS } from "@/lib/env";
+import {
+  env,
+  isAdminEmail,
+  isSupabaseConfigured,
+  isStripeConfigured,
+  isAIConfigured,
+  FREE_TIER_DAILY_PROMPTS,
+} from "@/lib/env";
 
 describe("env", () => {
   it("parses all env vars correctly", () => {

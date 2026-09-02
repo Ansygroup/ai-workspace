@@ -4,21 +4,9 @@
   "private": true,
   "description": "AI Workspace — chat with AI, save projects, manage subscriptions.",
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
-    "start": "next start -p 3000",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
-    "db:push": "node scripts/db-push.mjs",
-    "db:status": "node scripts/db-status.mjs",
-    "db:test": "node scripts/supabase-integration-test.mjs",
-    "stripe:listen": "stripe listen --forward-to localhost:3000/api/stripe/webhook",
-    "stripe:fixtures": "node scripts/stripe-fixtures.mjs",
-    "stripe:test": "node scripts/stripe-integration-test.mjs"
+    "prepare": "husky",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
@@ -34,6 +22,8 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.2",
+    "@commitlint/config-conventional": "^21.2.2",
     "@types/node": "^22.7.5",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
@@ -41,7 +31,10 @@
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "14.2.15",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.4.1",
     "postcss": "^8.4.47",
+    "prettier": "^3.9.6",
     "tailwindcss": "^3.4.13",
     "typescript": "^5.6.2",
     "vitest": "^4.1.11"
