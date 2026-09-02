@@ -4,9 +4,24 @@
   "private": true,
   "description": "AI Workspace — chat with AI, save projects, manage subscriptions.",
   "scripts": {
-    "prepare": "husky",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "db:push": "node scripts/db-push.mjs",
+    "db:status": "node scripts/db-status.mjs",
+    "db:test": "node scripts/supabase-integration-test.mjs",
+    "stripe:listen": "stripe listen --forward-to localhost:3000/api/stripe/webhook",
+    "stripe:fixtures": "node scripts/stripe-fixtures.mjs",
+    "stripe:test": "node scripts/stripe-integration-test.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
