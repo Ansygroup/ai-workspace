@@ -4,6 +4,7 @@ import { isAdminEmail } from "@/lib/env";
 import { DashboardHeader } from "@/components/dashboard/header";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { formatRelative } from "@/lib/utils";
+import { UsageChart } from "@/components/admin/usage-chart";
 
 export const metadata = { title: "Admin" };
 export const dynamic = "force-dynamic";
@@ -73,6 +74,10 @@ export default async function AdminPage() {
               <p className="text-2xl font-semibold">{msgCount ?? 0}</p>
             </div>
           </Card>
+        </div>
+
+        <div className="mb-8">
+          <UsageChart />
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
