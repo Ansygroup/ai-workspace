@@ -19,6 +19,26 @@ log() {
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] $@" >> "$LOG_FILE"
 }
 
+# Retry a network command. github.com:443 drops ~25% of connections from this
+# host ("Failed to connect ... after 21s"), so a single attempt is not a verdict.
+# Backoff 5/10/20/40s. Returns the last exit code.
+retry_net() {
+  local rc=1 attempt=1 max=4 delay=5
+  while [ "$attempt" -le "$max" ]; do
+    # Run via `cmd || rc=$?` because an `if` with no else resets $? to 0 on a
+    # false condition, which would log a bogus rc=0 for a genuine failure.
+    local rc=0
+    "$@" || rc=$?
+    if [ "$rc" -eq 0 ]; then return 0; fi
+    if [ "$attempt" -eq "$max" ]; then break; fi
+    log "NETRETRY: attempt $attempt/$max failed (rc=$rc), sleeping ${delay}s"
+    sleep "$delay"
+    delay=$((delay * 2))
+    attempt=$((attempt + 1))
+  done
+  return $rc
+}
+
 # Change to the repo directory
 cd "$REPO_DIR" || { log "ERROR: Cannot change to $REPO_DIR"; exit 1; }
 
@@ -26,8 +46,10 @@ cd "$REPO_DIR" || { log "ERROR: Cannot change to $REPO_DIR"; exit 1; }
 # github_pat credential, which is enough to push without any gh login.
 # Only this probe is required to succeed; gh auth is only needed to CREATE
 # the repo (see the gh branch below).
-if ! git ls-remote --exit-code origin HEAD >/dev/null 2>&1; then
-  log "WAITING: origin not reachable (no PAT in URL and no usable remote)"
+# Network blips are NOT auth failures: they must not surface as exit 1, because
+# an unreachable host on the next 5-minute tick will retry anyway.
+if ! retry_net git ls-remote --exit-code origin HEAD >/dev/null 2>&1; then
+  log "WAITING: origin still unreachable after retries (network/auth unresolved; retry next tick)"
   exit 0
 fi
 
@@ -70,7 +92,9 @@ fi
 
 # Push the code
 log "INFO: Pushing to origin/main"
-if git push -u origin main >/dev/null 2>&1; then
+PUSH_OUT=$(mktemp)
+if retry_net git push -u origin main >"$PUSH_OUT" 2>&1; then
+  rm -f "$PUSH_OUT"
   log "SUCCESS: Push completed"
   REPO_URL="https://github.com/$GITHUB_OWNER/$REPO_NAME"
   if [ "$GH_AUTHED" = "1" ]; then
@@ -82,6 +106,10 @@ if git push -u origin main >/dev/null 2>&1; then
   # Instead, we will exit with a special code and let the agent remove the cron job when it sees the success log.
   exit 0
 else
-  log "ERROR: Push failed"
-  exit 1
+  # Keep the actual git error in the log so a failure is diagnosable, but stay
+  # non-fatal: the next 5-minute tick retries and a blip must not spam failures.
+  log "ERROR: Push failed after retries"
+  while IFS= read -r line; do log "  git: $line"; done < "$PUSH_OUT"
+  rm -f "$PUSH_OUT"
+  exit 0
 fi

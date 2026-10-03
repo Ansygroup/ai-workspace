@@ -43,3 +43,4 @@ supabase/.temp
 # husky
 .husky/_
 ai-workspace-source-*.tar.gz
+auto-ship.log
