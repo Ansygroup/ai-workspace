@@ -19,6 +19,23 @@ log() {
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] $@" >> "$LOG_FILE"
 }
 
+# Hermes runs the job's `script:` path from its OWN copy under
+# $LOCALAPPDATA/hermes/scripts/, not from the repo. That copy silently drifts:
+# a fix committed to the repo never reaches the copy cron actually executes,
+# which is how the 2026-10-03 exit-1 regression (fixed in the repo at 06:19,
+# still failing at 08:14) happened. Detect the drift loudly and re-sync, so the
+# executed script can never again lag the repo version.
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+SOURCE_OF_TRUTH="$REPO_DIR/scripts/cron-auto-ship.sh"
+if [ -f "$SOURCE_OF_TRUTH" ] && ! diff -q "$SELF" "$SOURCE_OF_TRUTH" >/dev/null 2>&1; then
+  if cp "$SOURCE_OF_TRUTH" "$SELF" 2>/dev/null; then
+    chmod +x "$SELF" 2>/dev/null || true
+    log "DRIFT: cron copy was stale; re-synced from $SOURCE_OF_TRUTH"
+  else
+    log "DRIFT: cron copy differs from $SOURCE_OF_TRUTH and could not be re-synced"
+  fi
+fi
+
 # Retry a network command. github.com:443 drops ~25% of connections from this
 # host ("Failed to connect ... after 21s"), so a single attempt is not a verdict.
 # Backoff 5/10/20/40s. Returns the last exit code.
